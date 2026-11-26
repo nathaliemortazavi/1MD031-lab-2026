@@ -229,11 +229,6 @@ body {
     background-color: #8bacff;
 }
 
-.allergen {
-    font-weight: bold;
-}
-
-
 #burgers {
     background-color: black;
     color: white;
@@ -288,12 +283,6 @@ button:hover {
     width: 90%;
     text-align: center;
     margin: 0;
-}
-
-.burger-grid img {
-    width: 150px;
-    height: 220px;
-    object-fit: cover;
 }
 
 .map-window {

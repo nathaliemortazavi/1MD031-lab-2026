@@ -52,3 +52,15 @@ export default {
   }
 }
 </script>
+
+<style scoped>
+.allergen {
+    font-weight: bold;
+}
+
+img {
+    width: 150px;
+    height: 220px;
+    object-fit: cover;
+}
+</style>
