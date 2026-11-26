@@ -4,7 +4,7 @@
     <header>
       <div class="hero">
         <h1>Welcome to Natta's Pub</h1>
-        <img src="/img/burger_background.png" alt="Restaurant background">
+        <img src="/img/burger_background.jpg" alt="Restaurant background">
       </div>
     </header>
 
@@ -18,7 +18,7 @@
             v-for="burger in burgers"
             v-bind:burger="burger"
             v-bind:key="burger.name"
-            v-on:update-count="updateCount"
+            v-on:ordered-burger="updateCount"
           />
         </div>
       </section>
@@ -78,11 +78,11 @@
       <div class="map-window">
         <div id="map" v-on:click="setLocation">
           <div
-            v-if="selectedLocation"
+            v-if="Location"
             class="location-marker"
             v-bind:style="{
-              left: selectedLocation.x + 'px',
-              top: selectedLocation.y + 'px'
+              left: Location.x + 'px',
+              top: Location.y + 'px'
             }"
           >
             T
@@ -154,7 +154,7 @@ export default {
     return {
       burgers: menu,
       orderCounts: {},
-      selectedLocation: null,
+      Location: null,
       receipt: null,
       customer: {
         name: '',
@@ -166,8 +166,8 @@ export default {
   },
 
   methods: {
-    updateCount: function (burgerName, count) {
-      this.orderCounts[burgerName] = count;
+    updateCount: function (event) {
+    this.orderCounts[event.name] = event.amount;
     },
 
     getOrderNumber: function () {
@@ -177,14 +177,14 @@ export default {
     setLocation: function (event) {
       const rect = event.currentTarget.getBoundingClientRect();
 
-      this.selectedLocation = {
+      this.Location = {
         x: Math.round(event.clientX - rect.left),
         y: Math.round(event.clientY - rect.top)
       };
     },
 
     addOrder: function () {
-      if (!this.selectedLocation) {
+      if (!this.Location) {
         alert("Please select a delivery location on the map.");
         return;
       }
@@ -206,7 +206,7 @@ export default {
 
       const newOrder = {
         orderId: this.getOrderNumber(),
-        details: { ...this.selectedLocation },
+        details: { ...this.Location },
         orderItems: { ...selectedBurgers },
         customer: { ...this.customer }
       };
@@ -226,7 +226,7 @@ export default {
 body {
     font-family: 'EB Garamond', Georgia, serif;
     font-size: 18px;
-    background-color: #FFF4C2;
+    background-color: #8bacff;
 }
 
 .allergen {
@@ -235,15 +235,15 @@ body {
 
 
 #burgers {
-    background-color: #C99A32;
-    color: black;
+    background-color: black;
+    color: white;
 }
 
 
 main section {
     margin: 20px 0;
     padding: 15px;
-    border: 2px dashed gray;
+    border: 2px dashed pink;
 }
 
 .burger-grid {

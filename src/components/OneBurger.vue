@@ -35,12 +35,18 @@ export default {
   methods: {
     increase: function () {
       this.count++;
-      this.$emit('update-count', this.burger.name, this.count);
+      this.$emit('orderedBurger', {
+        name: this.burger.name,
+        amount: this.count
+      });
     },
     decrease: function () {
       if (this.count > 0) {
         this.count--;
-        this.$emit('update-count', this.burger.name, this.count);
+        this.$emit('orderedBurger', {
+          name: this.burger.name,
+          amount: this.count
+        });
       }
     }
   }
