@@ -78,11 +78,11 @@
       <div class="map-window">
         <div id="map" v-on:click="setLocation">
           <div
-            v-if="Location"
+            v-if="location"
             class="location-marker"
             v-bind:style="{
-              left: Location.x + 'px',
-              top: Location.y + 'px'
+              left: location.x + 'px',
+              top: location.y + 'px'
             }"
           >
             T
@@ -154,7 +154,7 @@ export default {
     return {
       burgers: menu,
       orderCounts: {},
-      Location: null,
+      location: null,
       receipt: null,
       customer: {
         name: '',
@@ -177,14 +177,14 @@ export default {
     setLocation: function (event) {
       const rect = event.currentTarget.getBoundingClientRect();
 
-      this.Location = {
+      this.location = {
         x: Math.round(event.clientX - rect.left),
         y: Math.round(event.clientY - rect.top)
       };
     },
 
     addOrder: function () {
-      if (!this.Location) {
+      if (!this.location) {
         alert("Please select a delivery location on the map.");
         return;
       }
@@ -206,7 +206,7 @@ export default {
 
       const newOrder = {
         orderId: this.getOrderNumber(),
-        details: { ...this.Location },
+        details: { ...this.location },
         orderItems: { ...selectedBurgers },
         customer: { ...this.customer }
       };
